@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "local.breakout",
+  "name": "Omarchy Breakout",
+  "version": "1.0.0",
+  "author": "robertetheridge",
+  "description": "Full-screen Breakout where the wall of bricks spells out Omarchy words. One word per level.",
+  "kinds": [
+    "panel",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "panel": "Breakout.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Omarchy Breakout",
+    "description": "Play full-screen Breakout with Omarchy word walls",
+    "category": "Fun",
+    "allowMultiple": false
+  }
+}
