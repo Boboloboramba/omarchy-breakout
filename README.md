@@ -22,7 +22,7 @@ lightweight particle system for every collision.
 ## Features
 
 - 15 levels, one Omarchy word each, each with its own color identity
-- Ball physics with angle-based paddle control, speed ramp-up, 2-hit bricks
+- Ball physics with angle-based paddle control, speed ramp-up, classic 1-hit bricks
 - Particle bursts on brick breaks, wall sparks, paddle puffs, death bursts,
   and a fireworks finale on victory
 - Retro sound effects (paddle, brick pitches, wall, launch, life lost, level

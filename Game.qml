@@ -50,6 +50,8 @@ Item {
   property int lastPaddleBounce: 0
   property bool keyLeft: false
   property bool keyRight: false
+  property string lastKey: ""
+  property bool keyFocus: false
   property int wallForLevel: -1
   property int builtForW: 0
   property int builtForH: 0
@@ -215,11 +217,6 @@ Item {
     volume: 0.7
   }
   SoundEffect {
-    id: sHard
-    source: "sounds/hard.wav"
-    volume: 0.7
-  }
-  SoundEffect {
     id: sBricks
     source: "sounds/brick1.wav"
     volume: 0.75
@@ -348,13 +345,12 @@ Item {
     } else {
       for (var l = 0; l < glyphs.length; l++) {
         var g = glyphs[l]
-        var base2 = palette[l % palette.length]
-        var hp = (l % 3 === 1) ? 2 : 1
         for (var r2 = 0; r2 < 7; r2++) {
           var row2 = g[r2]
           for (var c2 = 0; c2 < row2.length; c2++) {
             if (row2.charAt(c2) !== "1") continue
-            root.addBrick(r2, c2, base2, hp, l)
+            // 6 = glyph width (5) + one column of letter spacing
+            root.addBrick(r2, l * 6 + c2, PixelFont.RAINBOW[r2], 1, l)
           }
         }
       }
@@ -370,7 +366,7 @@ Item {
       hp: hp, maxHp: hp,
       colorA: root.shade(base, 0.28 + jitter),
       colorB: root.shade(base, -0.22 - jitter),
-      value: hp > 1 ? 25 : 10,
+      value: 10,
       flash: 0
     })
     root.bricksLeft++
@@ -621,27 +617,14 @@ Item {
     var cx = it.bx + it.bw / 2
     var cy = it.by + it.bh / 2
     root.levelHits++
-    var hp = it.hp - 1
-    if (hp <= 0) {
-      brickModel.setProperty(i, "hp", 0)
-      root.bricksLeft--
-      root.score += it.value
-      if (root.score >= root.nextLifeAt) root.awardLife()
-      if (it.value > 10) {
-        sHard.play()
-        burst(cx, cy, it.colorA, 20, 380)
-      } else {
-        root.brickSound()
-        burst(cx, cy, it.colorA, 14, 330)
-      }
-      burst(cx, cy, "#ffffff", 4, 160)
-      if (root.bricksLeft <= 0) root.levelCleared()
-    } else {
-      brickModel.setProperty(i, "hp", hp)
-      brickModel.setProperty(i, "flash", 1)
-      sHard.play()
-      spark(cx, cy, "#ffffff")
-    }
+    brickModel.setProperty(i, "hp", 0)
+    root.bricksLeft--
+    root.score += it.value
+    if (root.score >= root.nextLifeAt) root.awardLife()
+    root.brickSound()
+    burst(cx, cy, it.colorA, 14, 330)
+    burst(cx, cy, "#ffffff", 4, 160)
+    if (root.bricksLeft <= 0) root.levelCleared()
   }
 
   // ------------------------------------------------------------- input
@@ -717,6 +700,7 @@ Item {
   // ------------------------------------------------------------- debug / IPC
   function debug() {
     var first = brickModel.count > 0 ? brickModel.get(0) : null
+    var last = brickModel.count > 0 ? brickModel.get(brickModel.count - 1) : null
     return JSON.stringify({
       state: root.state, level: root.level, word: root.levelDef().word,
       score: root.score, lives: root.lives, highScore: root.highScore,
@@ -725,10 +709,13 @@ Item {
       vx: Math.round(root.ballVx), vy: Math.round(root.ballVy),
       particles: particleModel.count, paused: root.paused,
       active: root.active, stuck: root.ballStuck, timerRunning: gameTimer.running,
+      lastKey: root.lastKey, keyFocus: root.keyFocus,
       w: Math.round(root.width), h: Math.round(root.height),
       gridX: Math.round(root.gridX), gridY: Math.round(root.gridY),
       brickW: Math.round(root.brickW), brickH: Math.round(root.brickH),
-      ballR: Math.round(root.ballR), brick0: first ? first.bx + "," + first.by : "none"
+      ballR: Math.round(root.ballR), brick0: first ? first.bx + "," + first.by : "none",
+      brickLast: last ? last.bx + "," + last.by : "none",
+      brickCount: brickModel.count
     })
   }
 
@@ -1185,7 +1172,11 @@ Item {
     anchors.fill: parent
     focus: true
     Keys.priority: Keys.BeforeItem
-    Keys.onPressed: function(event) { root.handleKey(event) }
+    Keys.onPressed: function(event) {
+      root.keyFocus = activeFocus
+      root.lastKey = event.key
+      root.handleKey(event)
+    }
     Keys.onReleased: function(event) { root.handleKeyUp(event) }
   }
 

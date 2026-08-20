@@ -80,7 +80,7 @@ Item {
 
       WlrLayershell.namespace: "omarchy-breakout"
       WlrLayershell.layer: WlrLayer.Overlay
-      WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+      WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
       exclusionMode: ExclusionMode.Ignore
 
       property alias game: game
@@ -90,7 +90,7 @@ Item {
         anchors.fill: parent
         active: panel.visible
         shell: root.shell
-        onExit: root.close()
+        onExit: root.close
       }
 
       onVisibleChanged: {

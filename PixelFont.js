@@ -70,10 +70,12 @@ var SHAPES = {
   ]
 }
 
+// Classic Breakout rainbow, one color per wall row (top to bottom).
+var RAINBOW = ["#ff5252", "#ff9d2f", "#ffd93d", "#69e06e", "#3db8ff", "#7a5cff", "#e040fb"]
+
 // ---------------------------------------------------------------------------
 // Levels. One Omarchy-flavored word per level; the last level is BREAKOUT
-// itself. palettes are cycled across letters so every level has its own
-// color identity.
+// itself. speed scales ball speed per level.
 // ---------------------------------------------------------------------------
 
 var LEVELS = [
