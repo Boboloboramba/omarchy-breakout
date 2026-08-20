@@ -14,6 +14,8 @@ TERMINAL  LAZYDOCKER  STARSHIP  FASTFETCH  QUICKSHELL  PENGUIN  BREAKOUT
 
 (*) The TUX level is a pixel-art penguin wall instead of letters.
 
+![Omarchy Breakout](screenshot.png)
+
 Built entirely in QML as an Omarchy shell plugin (kind: `panel` +
 `bar-widget`) — no separate game binary, it runs inside `omarchy-shell`
 using Quickshell, with retro synthesized sound effects (WAVs) and a custom
