@@ -480,7 +480,7 @@ Item {
     var w = root.width
     var h = root.height
     if (w <= 0 || h <= 0) return
-    root.ballR = clamp(Math.min(w, h) * 0.009, 7, 14)
+    root.ballR = clamp(Math.min(w, h) * 0.013, 9, 16)
     root.paddleW = clamp(w * 0.18, 100, 220)
     root.paddleH = Math.max(10, Math.round(root.ballR * 1.7))
     root.paddleX = clamp(root.paddleX || (w - root.paddleW) / 2, 0, w - root.paddleW)
